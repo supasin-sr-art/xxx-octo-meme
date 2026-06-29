@@ -1,0 +1,25 @@
+BLACKWOLF V3.2.0 — VALIDATION REPORT
+
+Validation date: 2026-06-29
+
+PASS  JavaScript syntax: engine.js
+PASS  JavaScript syntax: app.js
+PASS  CSS parse: 0 parse errors
+PASS  Calculation regression fixture
+PASS  Required sheet order:
+      Data
+      ข้อมูลไม่สมบูรณ์
+      Black List
+      PV 
+      PV final
+      Report
+PASS  Hidden _Audit sheet generated
+PASS  Data headers A1:W1 verified
+PASS  Report A1 and KPI values verified
+PASS  Actual V.2.5.3 master workbook read successfully
+PASS  Embedded control sheets detected from actual master
+PASS  Combined XLSX generated without PowerShell or Excel COM
+
+Known limitation:
+- Output uses static JavaScript-generated summaries rather than native Excel PivotCache refresh.
+- Production acceptance still requires comparison with real input packages and the accepted desktop result.

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>BLACKWOLF V3.2 — Template Unified Web</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="assets/blackwolf-logo.png" alt="BLACKWOLF">
+      <div><strong>BLACKWOLF</strong><span>TEMPLATE UNIFIED WEB</span></div>
+    </div>
+    <nav>
+      <button class="nav active" data-page="prepare"><span>▶</span>Load & Run</button>
+      <button class="nav" data-page="dashboard"><span>⌂</span>Dashboard</button>
+      <button class="nav" data-page="results"><span>⇩</span>Combined Result</button>
+      <button class="nav" data-page="history"><span>◷</span>Run History</button>
+    </nav>
+    <div class="engine-card"><i></i><div><strong>Browser Engine Ready</strong><small>No PowerShell · One Excel File</small></div></div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div><small>Foreign Worker Policy Review</small><h1 id="pageTitle">Load & Run</h1></div>
+      <div class="top-actions"><span class="mode-chip">LOCAL PROCESSING</span><span class="status-chip" id="globalStatus">WAITING</span><button id="themeBtn" class="icon-btn" title="สลับธีม">◐</button></div>
+    </header>
+
+    <section class="page active" id="page-prepare">
+      <div class="hero">
+        <div><span class="eyebrow">BLACKWOLF V3.2 TEMPLATE MODE</span><h2>โหลดไฟล์รวมจุดเดียว แล้วสร้าง Excel รูปแบบเดียวกับ V.2.5.3</h2><p>ประมวลผลทั้งหมดใน Browser ไฟล์ไม่ถูกส่งขึ้น Server และผลลัพธ์รวมอยู่ใน Workbook เดียว</p></div>
+        <div class="privacy-badge"><strong>1</strong><span>Combined XLSX</span></div>
+      </div>
+
+      <article class="panel unified-panel">
+        <div class="panel-head">
+          <div><span class="step">01</span><h3>Work Package</h3><p>ลากไฟล์ทั้งหมดมาวางครั้งเดียว ระบบจำแนกและตรวจสอบให้อัตโนมัติ</p></div>
+          <button class="btn ghost" id="clearBtn">ล้างทั้งหมด</button>
+        </div>
+
+        <label class="drop-zone" id="dropZone">
+          <input id="bulkInput" type="file" accept=".xlsx,.xlsm,.xls,.txt" multiple hidden>
+          <span class="upload-icon">⇩</span>
+          <div><strong>ลากไฟล์ทั้งหมดมาวาง หรือคลิกเพื่อเลือกพร้อมกัน</strong><small>Required: Master, เช็คสถานะ ISSUE, Daily Report, M190 · Optional: SM, Blacklist, ETL.txt</small></div>
+          <b>SELECT ALL FILES</b>
+        </label>
+
+        <div class="package-summary">
+          <div class="package-score"><strong id="readyCount">0/4</strong><span>Required Ready</span></div>
+          <div class="file-chips" id="fileChips"></div>
+        </div>
+
+        <div class="action-strip">
+          <div class="inline-status" id="inlineStatus"><i></i><div><strong>รอไฟล์</strong><small>เลือก Required files ให้ครบ 4 รายการ</small></div></div>
+          <button class="btn secondary" id="preflightBtn" disabled>✓ ตรวจสอบไฟล์</button>
+          <button class="btn primary" id="runBtn" disabled>▶ Run & Create One Excel</button>
+        </div>
+      </article>
+
+      <article class="panel workbook-preview" id="workbookPreviewPanel">
+        <div class="panel-head">
+          <div><span class="step">02</span><h3>รูปแบบ Workbook ผลลัพธ์</h3><p>หน้าตาและลำดับแท็บอ้างอิงจากไฟล์ V.2.5.3 โดยรวมทุกอย่างไว้ในไฟล์เดียว</p></div>
+          <span class="count-chip">6 VISIBLE SHEETS</span>
+        </div>
+        <div class="excel-window">
+          <div class="excel-ribbon"><span>BLACKWOLF — เช็คกรมธรรม์ต่างด้าวที่ยังไม่ออก</span><b id="previewMode">TEMPLATE PREVIEW</b></div>
+          <div class="formula-bar"><span>A1</span><i>fx</i><div id="formulaText">สถานะไม่ ISSUE.</div></div>
+          <div class="sheet-stage" id="sheetStage"></div>
+          <div class="sheet-tabs" id="sheetTabs">
+            <button data-sheet="Data">Data</button>
+            <button data-sheet="ข้อมูลไม่สมบูรณ์">ข้อมูลไม่สมบูรณ์</button>
+            <button data-sheet="Black List">Black List</button>
+            <button data-sheet="PV ">PV</button>
+            <button data-sheet="PV final">PV final</button>
+            <button class="active" data-sheet="Report">Report</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel preflight-result hidden" id="preflightResult"></article>
+      <article class="panel progress-panel hidden" id="progressPanel">
+        <div class="progress-head"><div><h3>กำลังประมวลผล</h3><p id="progressMessage">กำลังเตรียม...</p></div><strong id="progressPct">0%</strong></div>
+        <div class="progress-track"><i id="progressBar"></i></div>
+        <div class="log-box" id="logBox"></div>
+      </article>
+    </section>
+
+    <section class="page" id="page-dashboard">
+      <div class="page-heading"><div><span class="eyebrow">EXECUTIVE VIEW</span><h2>Executive Dashboard</h2><p id="dashboardSubtitle">ยังไม่มีผลการประมวลผล</p></div><button class="btn ghost" data-go="prepare">สร้าง Run ใหม่</button></div>
+      <div class="kpi-grid">
+        <article class="kpi"><span>Pending Policies</span><strong id="kpiPending">0</strong><small>รอ Issue</small></article>
+        <article class="kpi"><span>Incomplete</span><strong id="kpiIncomplete">0</strong><small>ข้อมูลไม่สมบูรณ์</small></article>
+        <article class="kpi"><span>Menu E</span><strong id="kpiMenuE">0</strong><small>ติดปัญหาไม่เข้าเมนู E</small></article>
+        <article class="kpi"><span>Blacklist</span><strong id="kpiBlacklist">0</strong><small>รายการ Blacklist</small></article>
+        <article class="kpi accent"><span>Total Premium</span><strong id="kpiPremium">0</strong><small>บาท</small></article>
+      </div>
+      <div class="layout-two dashboard-layout">
+        <article class="panel"><div class="panel-head"><div><h3>Status Distribution</h3><p>จำนวน ProposalID แยกตามสถานะ</p></div></div><div class="bar-chart" id="statusChart"></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Aging Distribution</h3><p>อายุงานนับจาก CreateDate</p></div></div><div class="bar-chart" id="agingChart"></div></article>
+      </div>
+      <article class="panel"><div class="panel-head"><div><h3>Reconciliation</h3><p>ตรวจจำนวนรายการระหว่าง Source และ Output</p></div></div><div class="recon-grid" id="reconGrid"></div></article>
+    </section>
+
+    <section class="page" id="page-results">
+      <div class="page-heading"><div><span class="eyebrow">ONE FILE OUTPUT</span><h2>Combined Result</h2><p>ดาวน์โหลด Excel ไฟล์เดียวในรูปแบบ V.2.5.3</p></div><button class="btn ghost" data-go="prepare">กลับไปหน้า Run</button></div>
+      <article class="panel empty-state" id="resultEmpty"><span>⇩</span><h3>ยังไม่มีไฟล์ผลลัพธ์</h3><p>เลือกไฟล์และ Run Workflow ก่อน</p></article>
+      <div id="resultContent" class="hidden">
+        <div class="result-summary" id="resultSummary"></div>
+        <button class="combined-download" id="downloadCombined">
+          <span class="xlsx-badge">XLSX</span>
+          <div><strong>เช็คกรมธรรม์ต่างด้าวที่ยังไม่ออก — Web Result</strong><small>Data · ข้อมูลไม่สมบูรณ์ · Black List · PV · PV final · Report</small></div>
+          <b>DOWNLOAD ONE FILE ⇩</b>
+        </button>
+        <article class="panel table-panel"><div class="panel-head"><div><h3>Pending Detail Preview</h3><p>แสดงสูงสุด 200 รายการแรก</p></div><input id="tableSearch" class="search" placeholder="ค้นหา ProposalID, Policy, Status..."></div><div class="table-wrap"><table><thead><tr><th>ProposalID</th><th>Policy</th><th>CreateDate</th><th>Premium</th><th>Status</th><th>Aging</th></tr></thead><tbody id="resultTable"></tbody></table></div></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-history">
+      <div class="page-heading"><div><span class="eyebrow">LOCAL ARCHIVE</span><h2>Run History</h2><p>เก็บเฉพาะ Summary ภายใน Browser เครื่องนี้</p></div><button class="btn ghost" id="clearHistoryBtn">ล้างประวัติ</button></div>
+      <article class="panel"><div class="history-list" id="historyList"><div class="empty-row">ยังไม่มีประวัติ</div></div></article>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="vendor/xlsx-js-style.min.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
